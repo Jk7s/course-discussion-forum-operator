@@ -1,0 +1,16 @@
+# Generated Kubebuilder binaries and build output
+operator/bin/
+operator/dist/
+operator/cover.out
+operator/*.test
+operator/Dockerfile.cross
+
+# Local Kubernetes configuration
+*.kubeconfig
+
+# Editor and operating-system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

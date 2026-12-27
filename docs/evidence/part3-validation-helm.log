@@ -1,0 +1,52 @@
+Script started on 2026-12-27 15:33:13+00:00 [COMMAND="bash -c " echo === HELM CHART VALIDATION === helm lint charts/courseforum-operator echo === HELM RELEASE === helm status courseforum-operator -n default echo === DEPLOYMENTS PODS AND SERVICES === kubectl get deployments,pods,services -n default echo === COURSEFORUM STATUS === kubectl get courseforum courseforum-sample -n default echo === OPERATOR IMAGE === kubectl get deployment courseforum-operator-controller-manager -n default -o jsonpath=\"{.spec.template.spec.containers[0].image}{\\\"\\\\n\\\"}\" echo === CRD === kubectl get crd courseforums.apps.klu.edu "" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="76" LINES="41"]
+=== HELM CHART VALIDATION ===
+==> Linting charts/courseforum-operator
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+=== HELM RELEASE ===
+NAME: courseforum-operator
+LAST DEPLOYED: Sun Dec 27 13:55:05 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+Thank you for installing operator.
+
+Your release is named courseforum-operator.
+
+The controller and CRDs have been installed in namespace default.
+
+To verify the installation:
+
+  kubectl get pods -n default
+  kubectl get customresourcedefinitions
+
+To learn more about the release, try:
+
+  $ helm status courseforum-operator -n default
+  $ helm get all courseforum-operator -n default
+=== DEPLOYMENTS PODS AND SERVICES ===
+NAME                                                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/courseforum-operator-controller-manager   1/1     1            1           98m
+deployment.apps/courseforum-sample                        1/1     1            1           98m
+
+NAME                                                           READY   STATUS    RESTARTS        AGE
+pod/courseforum-operator-controller-manager-786cb57f47-njdd6   1/1     Running   1 (3m34s ago)   98m
+pod/courseforum-sample-5f4b449986-jmf9t                        1/1     Running   1 (3m34s ago)   98m
+
+NAME                                                              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/courseforum-operator-controller-manager-metrics-service   ClusterIP   10.96.44.248    <none>        8443/TCP   98m
+service/courseforum-sample                                        ClusterIP   10.96.120.143   <none>        80/TCP     98m
+service/kubernetes                                                ClusterIP   10.96.0.1       <none>        443/TCP    24h
+=== COURSEFORUM STATUS ===
+NAME                 READY   URL
+courseforum-sample   true    http://courseforum-sample.default.svc.cluster.local
+=== OPERATOR IMAGE ===
+courseforum-operator:v0.1.0
+=== CRD ===
+NAME                        SCOPE        VERSIONS      CREATED AT
+courseforums.apps.klu.edu   Namespaced   v1(storage)   2026-12-27T09:34:39Z
+
+Script done on 2026-12-27 15:33:14+00:00 [COMMAND_EXIT_CODE="0"]

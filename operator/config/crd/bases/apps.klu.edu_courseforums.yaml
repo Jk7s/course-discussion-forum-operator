@@ -14,7 +14,14 @@ spec:
     singular: courseforum
   scope: Namespaced
   versions:
-  - name: v1
+  - additionalPrinterColumns:
+    - jsonPath: .status.ready
+      name: Ready
+      type: boolean
+    - jsonPath: .status.url
+      name: URL
+      type: string
+    name: v1
     schema:
       openAPIV3Schema:
         description: CourseForum is the Schema for the courseforums API
@@ -43,8 +50,12 @@ spec:
                 type: string
               replicas:
                 format: int32
+                maximum: 5
+                minimum: 1
                 type: integer
               title:
+                maxLength: 40
+                minLength: 3
                 type: string
             required:
             - image

@@ -26,9 +26,15 @@ import (
 
 // CourseForumSpec defines the desired state of CourseForum
 type CourseForumSpec struct {
-	Title    string `json:"title"`
-	Image    string `json:"image"`
-	Replicas int32  `json:"replicas"`
+	// +kubebuilder:validation:MinLength=3
+	// +kubebuilder:validation:MaxLength=40
+	Title string `json:"title"`
+
+	Image string `json:"image"`
+
+	// +kubebuilder:validation:Minimum=1
+	// +kubebuilder:validation:Maximum=5
+	Replicas int32 `json:"replicas"`
 }
 
 // CourseForumStatus defines the observed state of CourseForum
@@ -39,6 +45,8 @@ type CourseForumStatus struct {
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
+// +kubebuilder:printcolumn:name="Ready",type="boolean",JSONPath=".status.ready"
+// +kubebuilder:printcolumn:name="URL",type="string",JSONPath=".status.url"
 
 // CourseForum is the Schema for the courseforums API
 type CourseForum struct {

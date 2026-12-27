@@ -1,0 +1,85 @@
+{{- if .Values.crd.enabled }}
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    {{- if .Values.crd.keep }}
+    "helm.sh/resource-policy": keep
+    {{- end }}
+    controller-gen.kubebuilder.io/version: v0.22.0
+  name: courseforums.apps.klu.edu
+spec:
+  group: apps.klu.edu
+  names:
+    kind: CourseForum
+    listKind: CourseForumList
+    plural: courseforums
+    singular: courseforum
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.ready
+      name: Ready
+      type: boolean
+    - jsonPath: .status.url
+      name: URL
+      type: string
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: CourseForum is the Schema for the courseforums API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: spec defines the desired state of CourseForum
+            properties:
+              image:
+                type: string
+              replicas:
+                format: int32
+                maximum: 5
+                minimum: 1
+                type: integer
+              title:
+                maxLength: 40
+                minLength: 3
+                type: string
+            required:
+            - image
+            - replicas
+            - title
+            type: object
+          status:
+            description: status defines the observed state of CourseForum
+            properties:
+              ready:
+                type: boolean
+              url:
+                type: string
+            required:
+            - ready
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+{{- end }}
