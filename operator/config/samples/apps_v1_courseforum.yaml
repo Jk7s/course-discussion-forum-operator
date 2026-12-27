@@ -1,0 +1,8 @@
+apiVersion: apps.klu.edu/v1
+kind: CourseForum
+metadata:
+  name: courseforum-sample
+spec:
+  title: "Course Discussion Forum"
+  image: "nginx:latest"
+  replicas: 1
